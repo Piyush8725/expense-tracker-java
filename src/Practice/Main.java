@@ -1,5 +1,7 @@
+package Practice;
+
 public class Main {
-    static void processCheckout(PaymentMethod method,double amount){
+    static void processCheckout(PaymentMethod method, double amount){
         System.out.println("Starting Checkout.......");
         method.pay(amount);
         System.out.println("Checkout complete/.");

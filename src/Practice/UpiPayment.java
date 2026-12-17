@@ -1,4 +1,6 @@
-public class UpiPayment implements PaymentMethod{
+package Practice;
+
+public class UpiPayment implements PaymentMethod {
     private final String upiId;
     public UpiPayment(String upiId){
         this.upiId=upiId;

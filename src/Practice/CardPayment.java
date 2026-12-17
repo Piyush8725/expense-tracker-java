@@ -1,3 +1,5 @@
+package Practice;
+
 public class CardPayment implements PaymentMethod {
     private final String lastFourDigit;
     public CardPayment(String lastFourDigit){
