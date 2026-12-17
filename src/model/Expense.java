@@ -1,4 +1,5 @@
 package model;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -9,12 +10,12 @@ public class Expense {
     private final BigDecimal amount;
     private final LocalDate date;
 
-    void Expense(long id,String title,String category, BigDecimal amount,LocalDate date){
-        this.id=id;
-        this.title=title;
-        this.category=category;
-        this.amount=amount;
-        this.date=date;
+    public Expense(long id, String title, String category, BigDecimal amount, LocalDate date) {
+        this.id = id;
+        this.title = title;
+        this.category = category;
+        this.amount = amount;
+        this.date = date;
     }
 
     public long getId() {
