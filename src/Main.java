@@ -22,8 +22,9 @@ public class Main {
             System.out.println("2. View All Expenses");
             System.out.println("3. View Total Spending");
             System.out.println("4. Filter By Category");
-            System.out.println("5.Delete Expense By ID");
-            System.out.println("6. Exit");
+            System.out.println("5. Delete Expense By ID");
+            System.out.println("6. Update Expense By ID");
+            System.out.println("7. Exit");
             System.out.print("Choose Option: ");
 
             String choice = scanner.nextLine().trim();
@@ -63,13 +64,27 @@ public class Main {
                         System.out.println("Enter ID: ");
                         long id = Long.parseLong(scanner.nextLine().trim());
                         service.deleteExpense(id);
-                        System.out.println("Expense Deleted......");
+                        System.out.println("Expense Deleted...ID: "+id);
                     }
-                    case "6" -> {
+                    case "6" ->{
+                        System.out.println("Enter ID: ");
+                        long id = Long.parseLong(scanner.nextLine().trim());
+                        Expense existing = service.getExpenseById(id);
+                        System.out.println("Current: "+existing);
+                        System.out.println("New Title: ");
+                        String title = scanner.nextLine().trim();
+                        System.out.println("New Category: ");
+                        String category = scanner.nextLine().trim();
+                        System.out.println("New Amount: ");
+                        BigDecimal amount = new BigDecimal(scanner.nextLine().trim());
+                        Expense updated =service.updateExpense(id, title, category, amount);
+                        System.out.println("Updated: "+updated);
+                    }
+                    case "7" -> {
                         running = false;
                         System.out.println("Exiting.... Bye.........");
                     }
-                    default -> System.out.println("Invalid Input Number, Enter bTw 1 to 6");
+                    default -> System.out.println("Invalid Input Number, Enter  1 to 7");
                 }
 
             }catch (NumberFormatException e){
